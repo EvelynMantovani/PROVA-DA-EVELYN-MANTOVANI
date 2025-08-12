@@ -1,0 +1,167 @@
+-- CRIANDO DATA BASE  
+
+CREATE DATABASE HOTEL; 
+
+SHOW DATABASES;  
+
+USE HOTEL;
+
+_________________________________________________________________________  
+
+-- CRIANDO TABELAS  
+
+CREATE TABLE QUARTOS( 	
+	ID_QUARTO INT NOT NULL PRIMARY KEY AUTO_INCREMENT, 	
+	NUMERO VARCHAR(255) NOT NULL, 	
+	CAPACIDADE INT, 	
+	VISTA_MAR BOOLEAN, 	
+	DIARIA DECIMAL(5,2) NOT NULL 
+);  
+
+CREATE TABLE CLIENTES( 	
+	ID_CLIENTE INT NOT NULL PRIMARY KEY AUTO_INCREMENT, 	
+	NOME VARCHAR(255) NOT NULL, 	
+	EMAIL VARCHAR(255) NOT NULL UNIQUE, 	
+	TELEFONE VARCHAR(30), 	
+	TABELA VARCHAR(255) 
+);  
+
+CREATE TABLE RESERVAS( 
+	ID_RESERVA INT NOT NULL PRIMARY KEY AUTO_INCREMENT, 	
+	CLIENTES_ID INT NOT NULL, 	
+	QUARTOS_ID INT NOT NULL, 	
+	DATA_ENTRADA DATE, 	
+	DATA_SAIDA DATE, 	
+  FOREIGN KEY (CLIENTES_ID) REFERENCES CLIENTES(ID_CLIENTE), 	
+  FOREIGN KEY (QUARTOS_ID) REFERENCES QUARTOS(ID_QUARTO) 
+); 
+
+_________________________________________________________________________  
+
+-- INSERÇÃO DE DADOS  
+
+INSERT INTO     
+	QUARTOS(ID_QUARTO, NUMERO, CAPACIDADE, VISTA_MAR, DIARIA) 
+VALUES     
+	(1,'QUARTO 1',1, FALSE, 150.00),     
+	(2,'QUARTO 2',5, TRUE, 750.00),     
+	(3,'QUARTO 3',3, TRUE, 450.00),   
+	(4,'QUARTO 4',1, FALSE, 150.00),
+	(5,'QUARTO 5',2, FALSE, 300.00);   
+
+INSERT INTO 	
+	CLIENTES(ID_CLIENTE, NOME, EMAIL, TELEFONE) 
+VALUES 	
+	(1, 'MIGUEL', 'miguel@teste.com', '(46) 9 2520-3616'), 	
+	(2, 'ALICE', 'alice@teste.com', '(46) 9 3582-3775'), 	
+	(3, 'DAVI', 'davi@teste.com', '(46) 9 2232-1677'), 	
+	(4, 'JULIA', 'julia@teste.com', '(46) 9 3712-5526'), 	
+	(5, 'BRUNA', 'bruna@teste.com', '(46) 9 2515-0737'); 
+
+INSERT INTO     
+	RESERVAS(ID_RESERVA, CLIENTES_ID, QUARTOS_ID, DATA_ENTRADA, DATA_SAIDA) 
+VALUES    
+	(1, 3, 1, '2023-05-01', '2023-05-02'),    
+	(2, 5, 2, '2023-05-06', '2023-05-07'),    
+	(3, 2, 3, '2023-04-14', '2023-04-25'),  
+	(4, 1, 4, '2023-01-01', '2023-01-05'),     
+	(5, 3, 5, '2023-02-20', '2023-02-24');
+
+_________________________________________________________________________  
+
+-- 3 CONSULTAS NA DATABASE HOTEL  
+
+A. SELECT * FROM QUARTOS WHERE VISTA_MAR = TRUE;  
+
+B. SELECT NOME, EMAIL FROM CLIENTES;  
+
+C. SELECT * FROM QUARTOS WHERE CAPACIDADE > 2;  
+
+D. SELECT * FROM CLIENTES WHERE NOME LIKE 'B%';  
+
+E. SELECT * FROM RESERVAS WHERE DATA_ENTRADA BETWEEN '2023-05-01' AND '2023-05-31';  
+
+_________________________________________________________________________  
+
+-- 4 CONSULTAS PARTE 2  
+
+A. SELECT COUNT(id_quarto) FROM QUARTOS;  
+
+B. SELECT MIN(capacidade) FROM QUARTOS;  
+
+C. SELECT MAX(capacidade) FROM QUARTOS;    
+
+D. SELECT AVG(capacidade) AS media_capacidade FROM QUARTOS;
+
+E. SELECT COUNT(*) FROM QUARTOS WHERE VISTA_MAR = TRUE;  
+
+_________________________________________________________________________  
+
+-- 5 CONSULTA DECRESCENTE E CRESCENTE  
+
+A. SELECT * FROM QUARTOS ORDER BY DIARIA DESC;  
+
+B. SELECT * FROM QUARTOS ORDER BY DIARIA ASC; 
+
+_________________________________________________________________________  
+
+-- 6 ALTERAÇÃO PARA ADIÇÃO DE COLUNA CUPOM  
+
+A. ALTER TABLE RESERVAS ADD COLUMN(CUPOM VARCHAR(5));
+
+B. 
+UPDATE RESERVAS
+SET CUPOM = 'LGTSP'
+WHERE ID_RESERVA = 1;
+
+UPDATE RESERVAS
+SET CUPOM = 'XGTSP'
+WHERE ID_RESERVA = 2;
+
+UPDATE RESERVAS
+SET CUPOM = 'GTSQL'
+WHERE ID_RESERVA = 4;
+
+_________________________________________________________________________ 
+
+-- 7 JOIN ENTRE RESERVAS E CLIENTES
+
+SELECT     
+	RESERVAS.ID_RESERVA,
+	CLIENTES.NOME AS NOME_CLIENTES,
+	RESERVAS.DATA_ENTRADA,
+	RESERVAS.DATA_SAIDA FROM
+RESERVAS JOIN
+	CLIENTES ON RESERVAS.CLIENTES_ID = CLIENTES.ID_CLIENTE;
+
+_________________________________________________________________________  
+
+-- 8 JOIN ENTRE RESERVAS E QUARTOS
+
+SELECT
+	RESERVAS.ID_RESERVA,
+	QUARTOS.NUMERO AS NUMERO_QUARTO,
+	QUARTOS.CAPACIDADE,
+	QUARTOS.VISTA_MAR,
+	QUARTOS.DIARIA,
+	RESERVAS.DATA_ENTRADA,
+	RESERVAS.DATA_SAIDA FROM
+RESERVAS JOIN
+	QUARTOS ON RESERVAS.QUARTOS_ID = QUARTOS.ID_QUARTO;
+_________________________________________________________________________  
+
+ -- 9. DELETE FROM RESERVAS WHERE ID_RESERVA IN (3, 4);
+_________________________________________________________________________  
+
+-- 10 APAGAR TUDO
+
+A. DROP TABLE RESERVAS;
+B. DROP TABLE CLIENTES;
+C. DROP TABLE QUARTOS;
+D. DROP DATABASE HOTEL;
+_________________________________________________________________________  
+
+DROP TABLE RESERVAS;
+DROP TABLE CLIENTES;
+DROP TABLE QUARTOS;
+DROP DATABASE HOTEL;
